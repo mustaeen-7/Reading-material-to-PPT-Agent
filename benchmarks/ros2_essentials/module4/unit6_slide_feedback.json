@@ -1,0 +1,3 @@
+{
+ "18": "Too dense (96 words; limit 60). At most 5 steps of max 10 words each. Prerequisites as one line (Ubuntu 22.04 + ROS 2 Humble, Gazebo Classic 11, amr_sim built, Nav2 packages installed); say 'every terminal sourced as in the prerequisites' instead of printing paths; package list and details go to speaker notes."
+}

@@ -1,0 +1,35 @@
+# Central model pricing. The ONLY place prices live. All amounts in USD per 1M tokens (Standard tier,
+# short context <= 272K input tokens). Each model may have several entries; the entry with the latest
+# effective_from on or before the request date is used. status: "verified" (read from OpenAI's
+# official pricing page) or "placeholder" (not verified - costs are reported as estimates).
+
+[exchange]
+usd_to_inr = 88.0                 # PLACEHOLDER rate - not verified; INR figures are rough estimates
+as_of = "2026-11-19"
+status = "placeholder"
+
+# ------------------------------------------------------------------ text / vision models
+[[text]]
+model = "gpt-6.2-sol"             # confirmed via OpenAI models API (owned_by=system, created 2026-11-02)
+effective_from = "2026-11-02"
+input_per_1m = 2.00
+cached_input_per_1m = 0.10
+output_per_1m = 10.00             # reasoning tokens are billed as output tokens
+status = "verified"
+checked_on = "2026-11-19"
+source = "https://developers.openai.com/api/docs/pricing (Standard, short context); https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+notes = "Long context (>272K input): input $4.00, cached $0.20, output $15.00. Optional cache-retention writes: $2.50 (30m) / $5.00 (12h) per 1M - not used by this pipeline."
+
+# ------------------------------------------------------------------ image models
+[[image]]
+model = "gpt-image-2.6-sunburst"  # confirmed via OpenAI models API (owned_by=system, created 2026-10-29)
+effective_from = "2026-10-29"
+text_input_per_1m = 5.00
+cached_text_input_per_1m = 1.25
+image_input_per_1m = 8.00
+cached_image_input_per_1m = 2.00
+image_output_per_1m = 30.00
+status = "verified"
+checked_on = "2026-11-19"
+source = "https://developers.openai.com/api/docs/pricing (Standard); https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst"
+notes = "Token-based: cost is computed from the usage the Images API returns. No per-image price is published, so images without API usage cannot be priced exactly."

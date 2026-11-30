@@ -1,0 +1,29 @@
+{
+ "15": [
+  {
+   "path": "insight.text",
+   "set": "Before localisation launch, stop any standalone inspection server, SLAM Toolbox, and the optional Unit 5 `map` → `odom` test publisher (`static_transform_publisher`)."
+  }
+ ],
+ "18": [
+  {
+   "path": "steps.1.text",
+   "set": "Stop SLAM Toolbox. Copy `nav2_params.yaml` to `~/nav2_config/localization_params.yaml`; in `amcl` set `base_frame_id: base_link`, `laser_max_range: 8.0`."
+  }
+ ],
+ "20": [
+  {
+   "path": "expectations.1",
+   "replace": [
+    "their state manager",
+    "a lifecycle manager"
+   ]
+  }
+ ],
+ "26": [
+  {
+   "path": "insight.text",
+   "set": "Next: Module 5 (Nav2) adds path planning and motion control on top of this saved map and AMCL localisation."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "23": [
+  {
+   "path": "checks.0.question",
+   "set": "Package missing or no `/map`?"
+  },
+  {
+   "path": "checks.2.action",
+   "set": "Check the `odom` → `base_link` link, `odom_frame`, `base_frame`."
+  }
+ ]
+}

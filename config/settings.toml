@@ -1,0 +1,55 @@
+# Generation / QA settings. Secrets and model names live in .env, never here.
+
+[generation]
+step_builds = true          # process flows reveal one step per click (added after rendering)
+min_slides = 8
+max_slides = 45                 # hard ceiling; the planner decides the actual count
+max_words_per_content_slide = 60
+max_parallel_llm_calls = 6
+max_api_attempts = 4            # attempts per API request (each failure is recorded in the cost DB)
+llm_cache = true                # cache LLM responses under runs/.cache for reproducible reruns
+llm_timeout_s = 900   # whole-plan revisions with full teaching notes produce long outputs
+
+[images]
+enabled = true
+max_images = 8                  # cap per deck (cost control); PPT_AGENT_MAX_IMAGES overrides
+size = "1536x1024"
+quality = "medium"
+fetch_source_images = true      # download images referenced by the reading material
+director = true                 # an LLM "image director" decides which slides deserve an illustration
+max_regenerations = 1           # regenerations per image after a failed QA (cost guard)
+on_qa_fail = "flag"             # "flag": keep best attempt + human-review warning; "drop": use no-image layout
+always_review_categories = ["hardware"]   # generated images in these categories always need human sign-off
+
+[image_qa]
+enabled = true
+vision_check = true             # vision model checks subject match, cropping, text, style consistency
+min_short_side = 1000           # px
+aspect_tolerance = 0.03         # relative deviation from the requested aspect ratio
+edge_strip_px = 6               # border strip inspected for subject pixels touching the edge
+edge_max_fraction = 0.004       # >0.4% non-background pixels in a border strip = subject touches/cut by edge
+background_max_delta = 40       # RGB distance from the corner background colour that counts as "subject"
+min_sharpness = 120             # variance of edge-filtered image; below = likely blurry
+min_quality_score = 3           # vision score (1-5) below which the image fails
+min_style_match = 4             # vision score (1-5) vs the course style references; below = regenerate
+
+[qa]
+max_fix_iterations = 2
+vision_review = true            # send rendered slides to the vision model for a layout review
+render_width = 1600
+overflow_tolerance_pt = 1.5
+max_consecutive_same_layout = 2
+min_font_pt = 10
+cold_read = true                # beginner cold-read of each rendered slide (one extra vision call per slide); needs vision_review
+
+# Beginner-first thresholds. Source: the owner's PWM reference deck, measured with tools/measure_deck.py
+# (benchmarks/beginner_thresholds/pwm_measure.json): median 63 words per slide (about 58 without title and label),
+# 90th percentile 82, longest sentence 18 words, at most 2 new terms on any slide. max_words_per_content_slide in
+# [generation] (60 target, error above 78) already matches that range and is unchanged.
+[beginner]
+max_new_terms_per_slide = 2
+max_sentence_words = 20         # PWM longest 18; the spec says "about 20"
+max_remember_words = 15         # spec 17.6: one sentence, at most 15 words
+max_core_share = 0.4            # spec 3.1: more than about 40% core topics sends the analysis back (starting value)
+min_quiz_minutes = 3            # spec 13 rule 7: each quiz slide needs at least this many minutes (starting value)
+max_consecutive_terminal = 2    # spec 17.2: no more than 2 terminal slides in a row

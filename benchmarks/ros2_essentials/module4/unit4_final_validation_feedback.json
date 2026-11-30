@@ -1,0 +1,4 @@
+{
+ "2": "Change only 'The scout has finished exploring the lab.' to 'The scout has explored the lab.' (the Unit 3 drive may not cover every room). Keep every other element of the slide (title, steps/checks, recording labels, documented expectations) as it is. Never write reading block ids on the slide.",
+ "21": "Add ONE final short step: 'No `/map` publisher? A stopped SLAM session cannot be saved: relaunch SLAM Toolbox and drive the route again (Unit 3) first.' Mention the same recovery in speaker_notes. Keep every other element of the slide (title, steps/checks, recording labels, documented expectations) as it is. Never write reading block ids on the slide."
+}

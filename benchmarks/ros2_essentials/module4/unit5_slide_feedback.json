@@ -1,0 +1,4 @@
+{
+ "17": "Too dense (101 words; limit 60). At most 5 readiness checks of max 10 words each; do not print the sourcing paths (say 'every terminal sourced as in the prerequisites'); details go to speaker notes.",
+ "8": "Table with 3 rows (dark, light, mid-grey pixel) and columns: pixel, p = (255 - pixel)/255, rule (above occupied_thresh / below free_thresh / between), cell value. Use only the reading's formula and thresholds; insight: check after loading that unknown space is still unknown."
+}

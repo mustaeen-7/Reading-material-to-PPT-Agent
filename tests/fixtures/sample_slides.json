@@ -1,0 +1,113 @@
+[
+  {"layout": "welcome", "title": "", "content": {}},
+  {"layout": "module_title", "title": "Digital Signals: Inputs & Outputs", "content": {}},
+  {"layout": "objectives", "label": "Digital Signals", "title": "What You Will Be Able to Do", "content": {
+    "intro": "By the end of this lesson you can:",
+    "objectives": [
+      {"text": "Explain what a **digital signal** represents: HIGH and LOW", "lo_id": "LO1"},
+      {"text": "Tell a digital **input** from a digital **output**", "lo_id": "LO2"},
+      {"text": "Control an LED with `digitalWrite()`", "lo_id": "LO3"},
+      {"text": "Explain why inputs need a **pull-up** or pull-down", "lo_id": "LO4"},
+      {"text": "Use a button press to make a decision", "lo_id": "LO5"},
+      {"text": "Trace input → decision → output end to end", "lo_id": "LO6"}]}},
+  {"layout": "scenario", "label": "Digital World", "title": "Two States, One Question", "content": {
+    "scenario": "A light is on or off. A door is open or closed. A button is **pressed** or not pressed. A microcontroller cannot look at a door - it only measures **voltage**.",
+    "question": "How does a chip turn a physical state into a value a program can use?",
+    "visual": {"kind": "illustration", "illustration_prompt": "", "source_image_block": null, "alt": "student thinking"}},
+    "visual": "ILLUSTRATION"},
+  {"layout": "section", "title": "Digital World", "content": {"subtitle": null}},
+  {"layout": "concept", "label": "Digital World", "title": "What Is a Digital Signal?", "content": {
+    "term": "Digital signal",
+    "definition": "A signal that carries information using just **two voltage levels**: HIGH (about 3.3 V) and LOW (about 0 V).",
+    "analogy": "Like a light switch: it is either **up** or **down**, never halfway.",
+    "key_facts": ["HIGH ≈ 3.3 V on the ESP32-S3", "LOW ≈ 0 V (ground)", "The program sees `true`/`false` or 1/0"],
+    "visual": {"kind": "none", "illustration_prompt": null, "source_image_block": null, "alt": ""},
+    "insight": {"icon": "idea", "text": "**Digital** ≠ simply \"on/off\" - it means two electrically defined states."}}},
+  {"layout": "explanation", "label": "Digital World", "title": "HIGH Does Not Mean \"On\"", "content": {
+    "points": [
+      {"lead": "Voltage levels", "text": "HIGH and LOW describe **voltages**, not meanings."},
+      {"lead": "Wiring decides", "text": "An LED wired to 3.3 V lights when the pin is **LOW**."},
+      {"lead": "Active-low", "text": "A button to GND with a pull-up reads `LOW` when pressed."},
+      {"lead": "Three things", "text": "Physical state, voltage and program value are connected by the circuit."}],
+    "visual": {"kind": "none", "illustration_prompt": null, "source_image_block": null, "alt": ""},
+    "insight": null}},
+  {"layout": "comparison", "label": "Digital World", "title": "Digital vs Analog", "content": {
+    "columns": [
+      {"heading": "Digital", "tagline": "Only two possible values", "points": ["HIGH or LOW, nothing in between", "Easy to reason about and debug", "Button, door sensor, LED"], "tone": "blue"},
+      {"heading": "Analog", "tagline": "Any value in a range", "points": ["Varies smoothly, e.g. room brightness", "Needs different circuitry to measure", "Covered in a later lesson"], "tone": "red"}],
+    "insight": {"icon": "idea", "text": "A digital signal is a **deliberate simplification**: only two voltages are meaningful."}}},
+  {"layout": "table", "label": "Digital World", "title": "Voltage Ranges on the ESP32-S3", "content": {
+    "table_block_id": "B0031", "header": ["", "Range", "With VDD = 3.3 V"],
+    "rows": [["**Input read as HIGH**", "at least 0.75 × VDD", "above about 2.5 V"], ["**Input read as LOW**", "at most 0.25 × VDD", "below about 0.8 V"], ["**Output guaranteed HIGH**", "at least 0.8 × VDD", "above about 2.64 V"], ["**Output guaranteed LOW**", "at most 0.1 × VDD", "below about 0.33 V"]],
+    "highlight_column": 2,
+    "insight": {"icon": "warning", "text": "Between 0.8 V and 2.5 V the input is **undefined** - it may read either way."}}},
+  {"layout": "process", "label": "Digital Output", "title": "From Code to Physical Action", "content": {
+    "steps": [
+      {"label": "Program", "detail": "`digitalWrite(4, HIGH);` runs", "tone": "blue"},
+      {"label": "GPIO 4", "detail": "Pin connects to the **supply** inside the chip", "tone": "amber"},
+      {"label": "Voltage", "detail": "About **3.3 V** appears on the pin", "tone": "green"},
+      {"label": "LED", "detail": "Current flows and the LED **lights**", "tone": "red"}],
+    "loop_back": false,
+    "insight": {"icon": "idea", "text": "**GPIO is the bridge:** the one point where your program's decisions become voltage."}}},
+  {"layout": "code", "label": "Digital Output", "title": "Blink Forever", "content": {
+    "code": {"block_id": "B0078", "line_start": null, "line_end": null, "custom_code": null, "language": "cpp"},
+    "annotations": [
+      {"line": 1, "note": "Name the pin once: easy to change"},
+      {"line": 4, "note": "Configure GPIO 4 as an **output**"},
+      {"line": 8, "note": "HIGH ≈ 3.3 V: LED on"},
+      {"line": 11, "note": "Pause 250 ms, then `loop()` repeats"}],
+    "insight": null}, "code": "CODE_BLINK"},
+  {"layout": "predict", "label": "Digital Output", "title": "Let's Test It", "content": {
+    "question": "What do you predict will happen to the LED?",
+    "code": {"block_id": "B0053", "line_start": null, "line_end": null, "custom_code": null, "language": "cpp"},
+    "context": null, "hint": "Look at what loop() does - and what it doesn't.", "answer": "It lights and stays lit."}, "code": "CODE_SETUP"},
+  {"layout": "activity", "label": "Digital Input", "title": "Build: Button → LED", "content": {
+    "tool": "Wokwi", "goal": "Light the LED only while the button is held down",
+    "steps": [
+      {"text": "Add the LED and resistor: GPIO 4 → resistor → LED → **GND**"},
+      {"text": "Move the button to **GPIO 7**; other leg to GND"},
+      {"text": "Check: two different pins, LED the right way round"},
+      {"text": "Paste the program and **start the simulation**"}],
+    "visual": {"kind": "source_image", "illustration_prompt": null, "source_image_block": "B0145", "alt": "Button on GPIO 7, LED on GPIO 4"},
+    "insight": {"icon": "action", "text": "Design the circuit as shown, upload the code, then **simulate and observe**."}}, "visual": "CIRCUIT"},
+  {"layout": "terminal", "label": "Digital Input", "title": "Watch the Button in the Serial Monitor", "content": {
+    "window_title": "Serial Monitor",
+    "lines": [{"kind": "output", "text": "1"}, {"kind": "output", "text": "1"}, {"kind": "output", "text": "1"}, {"kind": "output", "text": "0"}, {"kind": "output", "text": "0"}, {"kind": "output", "text": "0"}, {"kind": "output", "text": "1"}],
+    "notes": ["`1` (HIGH) while the button is **released**", "`0` (LOW) while you hold it down", "`delay(100)` = ten checks per second"],
+    "insight": null}},
+  {"layout": "architecture", "label": "Putting It Together", "title": "Sense → Decide → Act", "content": {
+    "nodes": [
+      {"id": "btn", "label": "Button", "sublabel": "INPUT_PULLUP, GPIO 7", "tier": 0, "tone": "blue"},
+      {"id": "mcu", "label": "ESP32-S3", "sublabel": "reads the pin", "tier": 1, "tone": "grey"},
+      {"id": "prog", "label": "Program", "sublabel": "if (pressed) ...", "tier": 2, "tone": "amber"},
+      {"id": "led", "label": "LED", "sublabel": "OUTPUT, GPIO 4", "tier": 3, "tone": "green"}],
+    "edges": [{"from_id": "btn", "to_id": "mcu", "label": "LOW"}, {"from_id": "mcu", "to_id": "prog", "label": "digitalRead"}, {"from_id": "prog", "to_id": "led", "label": "HIGH"}],
+    "insight": {"icon": "idea", "text": "This loop - **sense, decide, act** - is the core of every interactive system you will build."}}},
+  {"layout": "verification", "label": "Putting It Together", "title": "Did It Work?", "content": {
+    "expected_output": ["1", "1", "0", "0", "1"], "output_label": "Serial Monitor",
+    "checks": [
+      {"observation": "LED lights only while pressed", "meaning": "Input, decision and output all work", "ok": true},
+      {"observation": "LED is always on", "meaning": "Check the pull mode and the `if` condition", "ok": false},
+      {"observation": "LED flickers when untouched", "meaning": "Pin is **floating**: use `INPUT_PULLUP`", "ok": false}],
+    "insight": null}},
+  {"layout": "troubleshooting", "label": "Digital Output", "title": "When an Output Does Not Behave", "content": {
+    "symptom": "The LED does not do what you expect",
+    "checks": [
+      {"question": "Is the program running?", "action": "Add `Serial.println()` and check the Serial Monitor"},
+      {"question": "Does the pin change?", "action": "Try a minimal sketch that sets only that pin"},
+      {"question": "Is the wiring right?", "action": "Resistor in series, LED orientation, shared **GND**"},
+      {"question": "Is the part OK?", "action": "Swap the simulated LED or resistor"}],
+    "insight": {"icon": "idea", "text": "Find the **first point** where reality departs from your prediction."}}},
+  {"layout": "knowledge_check", "label": "Digital Input", "title": "Quick Check", "content": {
+    "question": "With `INPUT_PULLUP` and a button wired to GND, what does `digitalRead()` return while the button is **pressed**?",
+    "options": [{"text": "`HIGH`"}, {"text": "`LOW`"}, {"text": "It changes randomly"}, {"text": "3.3"}], "correct_index": 1,
+    "explanation": "Pressing connects the pin to GND (active-low)."}},
+  {"layout": "recap", "label": "Putting It Together", "title": "What You Can Now Build", "content": {
+    "items": [
+      {"title": "Read digital signals", "text": "HIGH ≈ 3.3 V, LOW ≈ 0 V"},
+      {"title": "Control outputs", "text": "`pinMode` + `digitalWrite` drive an LED"},
+      {"title": "Use pull resistors", "text": "Give inputs a reliable default state"},
+      {"title": "Connect input → output", "text": "A button decides what the LED does"}],
+    "next_up": "reliable digital inputs and real digital sensors."}},
+  {"layout": "closing", "title": "", "content": {"word": "THANK YOU"}}
+]

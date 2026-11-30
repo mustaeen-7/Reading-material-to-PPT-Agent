@@ -1,0 +1,137 @@
+# Image prompt building blocks - the course visual identity. Documented in docs/VISUAL_STYLE.md.
+# A prompt = style + (character style) + category template + slide brief + composition/safe margins +
+# technical accuracy + negatives, and the generation is conditioned on REFERENCE IMAGES (style_refs/).
+# Edit wording here, not in code.
+
+[style]
+identity = """Polished, premium STYLIZED 3D EDUCATIONAL ILLUSTRATION in the same visual universe as the
+attached reference images: high-quality 3D-animated-film rendering style with smooth, glossy, slightly
+soft materials, clean rounded shapes, crisp silhouettes, vibrant but controlled colours and soft studio
+lighting. Technical objects are detailed and believable (real-looking PCBs, connectors, sensors, wheels,
+LiDAR units, laptops) while keeping the same polished illustrated finish. It must NOT look like a
+photograph, a stock image, a semi-realistic AI portrait, flat vector art, or childish clip art."""
+lighting = """Soft studio lighting with a gentle key light from the upper left, subtle rim light, soft ambient
+occlusion and soft contact shadows under every object; subtle glows on LEDs, screens and sensors."""
+palette = """White and very light backgrounds with vibrant accents: royal blue, electric/cyan blue, purple
+and lavender, warm orange, and fresh green; accents carry meaning (status lights, highlights)."""
+background = """Clean white to very light grey-blue background filling the canvas, very soft and uncluttered,
+no room, no floor line, no dark backdrop."""
+quality = """Sharp focus on the subject, crisp edges, rich surface detail, high resolution, carefully
+balanced composition with a clear focal point and strong visual hierarchy; readable at slide size."""
+negative = """Absolutely no text, letters, numbers, labels, captions, logos, brand names, watermarks,
+user-interface text or code anywhere in the image (screens show only abstract shapes and colours).
+No photorealism, no photographic skin or hair, no realistic human faces, no stock-photo people, no
+business suits. No extra fingers, no distorted hands, no melted or impossible geometry, no duplicated
+objects, no cropped subject."""
+
+# Applied to EVERY prompt that contains a person (explicit, never left to "cartoon-like").
+[character_style]
+spec = """CHARACTER STYLE (mandatory): a stylized 3D animated character exactly like the student characters
+in the reference images - the look of a modern 3D animated feature film, NOT a real person. Slightly
+larger head relative to body; large, expressive, glossy eyes with clear highlights; simplified smooth
+skin with soft subsurface shading and no pores or photographic detail; small rounded nose; expressive
+eyebrows; clean stylized hair rendered as smooth sculpted locks; friendly, expressive face and an
+energetic, natural pose that acts out the idea; teenage-to-young-adult student proportions (not a
+toddler, not chibi); modern casual student/maker clothing (hoodies, t-shirts)."""
+avoid = """Do NOT render: photorealistic people, realistic or semi-realistic human faces, photographic
+lighting on skin, stock-photo or corporate-business people, AI-portrait realism. If in doubt, make the
+character MORE stylized, never more realistic."""
+
+[composition]
+canvas = """Landscape 3:2 canvas. The image will be placed inside a content area of a 16:9 PowerPoint
+slide, next to text, so it must read clearly at about 40% of the slide width."""
+safe_margin = """SAFE MARGINS: keep the entire subject inside the central 80% of the canvas, with at least
+10% empty space between the subject and every edge. Nothing important may touch or be cut by the image
+border. {edge_exception}"""
+furniture = """No full rooms or furniture. Props named in the scene may rest on an implied surface with a
+soft contact shadow, as in the references."""
+only_listed = """ONLY WHAT IS DESCRIBED: include only the subject, the character (if any) and the props named in
+the scene. Do NOT add extra robots, robot arms, rovers, gadgets, laptops, books, molecule/network icons,
+floating symbols or decorations that are not explicitly requested - the references show the style, not
+objects to copy."""
+effects = """Effects (glows, scan rings, highlights) are subtle, stay well inside the safe margins and must be
+technically consistent: a 2D LiDAR scans in ONE horizontal plane at the height of its sensor window."""
+places = """Places (corridors, rooms, labs, buildings) are shown as a compact isolated DIORAMA - a small
+floating section of floor with short wall segments - fully inside the frame on the light background, never as
+a full-bleed scene that runs off the edges. No arrows, markers or overlays baked into the image."""
+scale = """The object or person the slide is about is large and clearly readable: it spans at least 30% of
+the image width."""
+
+# Reference-image conditioning (Images API edits endpoint: input images act as style references).
+[references]
+enabled = true
+dir = "themes/nxtwave/style_refs"       # relative to config/
+input_fidelity = "high"                 # sent if the model accepts it; dropped automatically otherwise
+instruction = """The attached images are STYLE REFERENCES from this course. Match their rendering style,
+character design language, material quality, lighting and colour palette exactly. Do NOT copy their
+composition, props, extra objects, text or logos: create ONLY the new scene described below."""
+
+[references.by_category]
+character = []                           # chosen from the character's own references (see [[characters]])
+hardware = ["hardware.png"]
+robotics = ["robotics.png"]
+concept = ["hardware.png", "character_girl.png"]
+
+# Recurring characters (shared by all course profiles). Same description + same reference every time.
+[[characters]]
+id = "maya"
+gender = "girl"
+description = """Maya, a stylized 3D animated student girl: long, wavy dark-brown hair falling past her shoulders,
+large warm brown eyes, light-medium skin, soft rosy cheeks; wears a lavender/light-purple hoodie and dark
+jeans"""
+references = ["character_girl.png"]
+
+[[characters]]
+id = "arjun"
+gender = "boy"
+description = """Arjun, a stylized 3D animated student boy: messy, voluminous dark-brown hair, round black
+glasses over large expressive brown eyes, light-medium skin, big friendly smile; wears a royal-blue hoodie
+over a white t-shirt and dark jeans"""
+references = ["character_boy.png", "character_boy_2.png"]
+
+[category.character]
+label = "Educational character illustration"
+template = """{character} {action}."""
+framing = """{framing_rule} The COMPLETE head and the ENTIRE hairstyle are inside the frame with clear empty
+space above the top of the hair. Both hands and all fingers fully visible. Shoulders, elbows and every
+prop fully inside the frame."""
+accuracy = """Any technical object the character uses must be drawn correctly and kept fully visible: {details}.
+Keep wiring simple and generic (do not imply specific pin connections)."""
+framing_medium_shot = """MEDIUM SHOT: the character is shown from the waist up together with the props; the
+only crop allowed is a clean horizontal cut across the waist/hips at the bottom edge."""
+framing_full_body = """FULL BODY: the whole character from the top of the hair to the shoes is inside the frame."""
+
+[category.hardware]
+label = "Hardware illustration"
+template = """A polished illustrated render of {subject}, {action}. Purpose: component recognition. Show
+components on their own or simply placed, WITHOUT jumper-wire circuits: never depict a specific wiring
+diagram."""
+framing = """Show every relevant device completely: no cropped boards, pins, sensors, cables or connectors.
+Slightly elevated three-quarter view, generous space around the whole group."""
+accuracy = """Technical accuracy matters more than decoration. Draw these details correctly: {details}.
+Components must be physically plausible (LEDs have two legs, resistors have colour bands, push buttons
+have four legs, development boards have two pin-header rows and a USB-C connector). No legible markings."""
+
+[category.robotics]
+label = "Robotics illustration"
+template = """A polished illustrated render of {subject}, {action}."""
+framing = """Show the complete robot including all wheels, sensors, LiDAR, cameras, antennas and cables, with
+generous space around it. Slightly elevated three-quarter view."""
+accuracy = """Draw these details correctly and plausibly, like a real research robot: {details}. Mechanical
+parts connect logically (standoffs, plates, mounts, cables); no floating parts; not a toy."""
+
+[category.concept]
+label = "Concept illustration"
+template = """A clear visual metaphor showing {subject}: {action}."""
+framing = """One focal idea with at most three main objects, all fully visible, arranged so the idea reads in
+two seconds. Generous space around the group."""
+accuracy = """The metaphor must not contradict the technical idea: {details}."""
+
+# Never sent to image generation: drawn natively (editable, accurate) by the renderer.
+[category.technical_diagram]
+label = "Technical diagram (native shapes)"
+native = true
+
+[category.workflow_diagram]
+label = "Architecture / workflow diagram (native shapes)"
+native = true

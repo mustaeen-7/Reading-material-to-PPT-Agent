@@ -1,0 +1,33 @@
+id = "applied_iot"
+name = "Applied IoT"
+theme = "nxtwave"
+course_label = "IoT Fundamentals"           # fallback for the small label above slide titles
+style_guide = "reference_materials/analysis/applied_iot_style_guide.md"
+
+audience = """Engineering undergraduates with basic programming knowledge who are beginners in
+electronics and IoT. They may not know terms such as GPIO, pull-up, datasheet or polling."""
+
+environment = """ESP32-S3 development board. Practicals run in a browser simulator (Wokwi or Cirkit
+Designer) unless the material says otherwise. Code is Arduino C/C++ or CircuitPython - always use
+the language and the pin numbers used by the reading material."""
+
+code_languages = ["cpp", "python"]
+
+technical_rules = [
+  "Use exactly the GPIO numbers, part values and voltages stated in the reading material.",
+  "Arduino C/C++: setup() runs once, loop() repeats forever; pinMode before digitalWrite/digitalRead.",
+  "INPUT_PULLUP makes a released button read HIGH and a pressed button read LOW (active-low).",
+  "Never claim a circuit or program was tested on hardware; practicals are to be verified by learners.",
+  "Distinguish simulator behaviour from real hardware when the material does.",
+]
+
+image_style = """Course context: hands-on electronics prototyping with an ESP32-S3 development board on a breadboard, simulated or real."""
+
+section_label_from = "section"              # "section" = current section name, "course" = course_label
+
+
+[image_subjects]
+notes = """Typical subjects: ESP32-S3 development board (black PCB, metal RF shield with antenna area,
+two rows of header pins, USB-C port), half-size white breadboard, 5 mm LEDs (red, yellow, green),
+resistors with colour bands, 4-leg tactile push buttons, colourful jumper wires, a laptop showing an
+abstract simulator window (no readable text)."""

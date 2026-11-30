@@ -1,0 +1,4 @@
+{
+ "16": "Show the reading's YAML parameter excerpt (code block B0064), lines with odom_frame, map_frame, base_frame, scan_topic, mode and max_laser_range only (at most 9 lines). Annotations: base_frame must be base_link for the scout (shipped default is typically base_footprint); scan_topic /scan; max_laser_range at most 8.0 m. The mkdir/cp copy commands go in the speaker notes.",
+ "19": "Terminal slide. Before running, learners write a prediction (put the prediction prompt in the insight). Command: the reading's SLAM Toolbox launch command for Terminal 3 exactly as written. Expectations (verify locally, max 3 short items): a /slam_toolbox node appears; /map (nav_msgs/msg/OccupancyGrid) is published; a map -> odom transform exists. Prerequisite reminders go to the speaker notes (they are on the earlier readiness slides)."
+}

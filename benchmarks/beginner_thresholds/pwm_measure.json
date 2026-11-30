@@ -1,0 +1,234 @@
+{
+  "source": "Pulse Width Modulation (PWM)_ Principles and Embedded Control.pptx",
+  "slides": 35,
+  "content_slides_counted": 31,
+  "words_per_slide": {
+    "median": 63,
+    "mean": 59.8,
+    "p75": 76,
+    "p90": 82,
+    "max": 84
+  },
+  "sentence_words": {
+    "median": 2.0,
+    "mean": 3.6,
+    "p90": 8,
+    "max": 18
+  },
+  "line_words": {
+    "median": 2,
+    "p90": 8
+  },
+  "per_slide": [
+    {
+      "slide": 1,
+      "words": 0,
+      "lines": 0,
+      "text": ""
+    },
+    {
+      "slide": 2,
+      "words": 2,
+      "lines": 1,
+      "text": "Embedded Systems"
+    },
+    {
+      "slide": 3,
+      "words": 19,
+      "lines": 2,
+      "text": "Pulse Width Modulation (PWM): Principles and Embedded Control / Timer Architecture · Frequency & Duty Cycle · LED, DC Motor, and Servo Control"
+    },
+    {
+      "slide": 4,
+      "words": 73,
+      "lines": 15,
+      "text": "Embedded Systems / GETTING STARTED / What You Will Learn / Know what PWM is / Explain PWM using a light dimmer. / Read a PWM signal / Spot frequency and duty cy"
+    },
+    {
+      "slide": 5,
+      "words": 33,
+      "lines": 6,
+      "text": "Embedded Systems / WHY PWM / A Light Switch vs a Dimmer / SWITCH: only ON or OFF / DIMMER: any brightness / Big idea: A microcontroller pin is the switch. PWM m"
+    },
+    {
+      "slide": 6,
+      "words": 55,
+      "lines": 10,
+      "text": "Embedded Systems / WHY PWM / A Pin Only Knows ON or OFF / Pin = a boolean / HIGH = true (3.3 V). LOW = false (0 V). / No 'half true' / A pin cannot output 1.65 "
+    },
+    {
+      "slide": 7,
+      "words": 67,
+      "lines": 12,
+      "text": "Embedded Systems / WHY PWM / The Trick: Flick the Switch Really Fast / Like a movie / Still pictures at 24 per second look smooth. / ON half the time / Looks ha"
+    },
+    {
+      "slide": 8,
+      "words": 26,
+      "lines": 5,
+      "text": "Embedded Systems / WHY PWM / What Is PWM? / PWM = Pulse Width Modulation: same speed, different ON-width / Idea: Wide pulse = lamp looks bright. Narrow pulse = "
+    },
+    {
+      "slide": 9,
+      "words": 46,
+      "lines": 12,
+      "text": "Embedded Systems / WHY PWM / Two Words: Frequency and Duty / ON / OFF / ONE CYCLE / ON time / Frequency / cycles per second (like FPS or a heartbeat) / Duty cyc"
+    },
+    {
+      "slide": 10,
+      "words": 50,
+      "lines": 23,
+      "text": "Embedded Systems / WHY PWM / Duty Cycle = % of Time ON / Duty / Average / Lamp looks / 0 % / 0 V / off / 25 % / 0.825 V / dim / 50 % / 1.65 V / half / 75 % / 2."
+    },
+    {
+      "slide": 11,
+      "words": 79,
+      "lines": 16,
+      "text": "Embedded Systems / CLASS VOTE / Class Vote: Guess the Duty Cycle / 1 / Cycle time 10 ms, ON for 2.5 ms / Duty = 25 %   (2.5 ÷ 10) / 2 / 1000 cycles per second, "
+    },
+    {
+      "slide": 12,
+      "words": 3,
+      "lines": 2,
+      "text": "Class Room / Quiz"
+    },
+    {
+      "slide": 13,
+      "words": 64,
+      "lines": 12,
+      "text": "Embedded Systems / COUNTER / What Is a Counter? / It remembers a number / like the clicker at a stadium gate / Every click adds 1 / 0 → 1 → 2 → 3 …  (count = co"
+    },
+    {
+      "slide": 14,
+      "words": 63,
+      "lines": 19,
+      "text": "Embedded Systems / COUNTER / A Counter That Starts Over / 0 / 1 / 2 / 3 / 4 / 5 / 6 / 7 / 8 / 9 / after 9, jump back to 0 and repeat forever / n = n + 1; / if ("
+    },
+    {
+      "slide": 15,
+      "words": 78,
+      "lines": 16,
+      "text": "Embedded Systems / COUNTER / What Does the Timer Count? The Clock! / Clock ticks / 72 million per second / Counter / adds 1 on every tick / Pin ON / OFF / decid"
+    },
+    {
+      "slide": 16,
+      "words": 83,
+      "lines": 21,
+      "text": "Embedded Systems / COUNTER / PSC (Prescaler): The Slow-Down Knob / PSC / Divide by / Counter speed / 0 / ÷ 1 / 72 000 000 per second (no slowing) / 1 / ÷ 2 / 36"
+    },
+    {
+      "slide": 17,
+      "words": 76,
+      "lines": 27,
+      "text": "Embedded Systems / COUNTER / ARR (Auto-Reload Register): The Top Number / ARR / Ticks per cycle / Cycle time* / Cycles per s / 9 / 10 / 10 µs / 100 kHz / 99 / 1"
+    },
+    {
+      "slide": 18,
+      "words": 60,
+      "lines": 24,
+      "text": "Embedded Systems / COUNTER / CCR (Capture/Compare Register): Switch-Off Number / CCR / ON ticks (of 1000) / Duty / 0 / 0 / 0 %   (always OFF) / 100 / 100 / 10 %"
+    },
+    {
+      "slide": 19,
+      "words": 49,
+      "lines": 9,
+      "text": "Embedded Systems / COUNTER / Putting It Together: Watch It Happen / Pin output: ON while counter < CCR / if (n < CCR)  pin = ON; / else           pin = OFF; / n"
+    },
+    {
+      "slide": 20,
+      "words": 82,
+      "lines": 14,
+      "text": "Embedded Systems / TIMER PWM / Frequency: Simple Maths / Cycles per second = clock ÷ ( (PSC + 1) × (ARR + 1) ) / 1  One tick takes / (PSC + 1) ÷ clock = 72 ÷ 72"
+    },
+    {
+      "slide": 21,
+      "words": 64,
+      "lines": 28,
+      "text": "Embedded Systems / TIMER PWM / Duty Cycle: Simple Maths / Duty cycle / Duty = CCR ÷ (ARR + 1) / Find CCR / CCR = Duty × (ARR + 1) / Duty / ARR = 999 / CCR / 0 %"
+    },
+    {
+      "slide": 22,
+      "words": 59,
+      "lines": 13,
+      "text": "Embedded Systems / TIMER PWM / Cheat Sheet: Ready-Made Settings / LED  1 kHz / PSC = 71, ARR = 999 / CCR 0 to 1000 = brightness / Servo  50 Hz / PSC = 71, ARR ="
+    },
+    {
+      "slide": 23,
+      "words": 84,
+      "lines": 29,
+      "text": "Embedded Systems / HOW THE MCU USES IT / The Code Flow and the Pins / Configure / CubeMX: PSC, ARR, mode / (CubeMX) / Start / PWM on, once / HAL_TIM_PWM_ / Star"
+    },
+    {
+      "slide": 24,
+      "words": 58,
+      "lines": 31,
+      "text": "Embedded Systems / STM32 PWM / Knob → ADC → PWM → Brighter LED / Knob / ADC 0–4095 / Scale to CCR / PWM / LED / Scaling (ARR = 999) / CCR = ADC × (ARR + 1) ÷ 40"
+    },
+    {
+      "slide": 25,
+      "words": 40,
+      "lines": 8,
+      "text": "Embedded Systems / APPLICATIONS / LED Dimming: Smooth Fades / Like volume / Eyes and ears notice small changes at low levels. / Use the curve / 50 % apparent br"
+    },
+    {
+      "slide": 26,
+      "words": 56,
+      "lines": 12,
+      "text": "Embedded Systems / APPLICATIONS / Why Can't the Pin Power a Motor? / Pin = a tiny trickle / only a few milliamps / Motor = a big pipe / needs far more power / T"
+    },
+    {
+      "slide": 27,
+      "words": 47,
+      "lines": 20,
+      "text": "Embedded Systems / APPLICATIONS / DC Motor: Speed and Direction / Input 1 / Input 2 / Motor does / PWM / 0 / Forward (speed = duty) / 0 / PWM / Reverse (speed ="
+    },
+    {
+      "slide": 28,
+      "words": 76,
+      "lines": 12,
+      "text": "Embedded Systems / APPLICATIONS / How an H-Bridge Driver Controls a DC Motor / What is an H-Bridge? / Four electronic switches in an 'H' around the motor. / For"
+    },
+    {
+      "slide": 29,
+      "words": 56,
+      "lines": 23,
+      "text": "Embedded Systems / APPLICATIONS / Servo: A Motor That Knows Its Angle / 0°: pulse 1.0 ms / 90°: pulse 1.5 ms / 180°: pulse 2.0 ms / Angle / Pulse / CCR / Duty /"
+    },
+    {
+      "slide": 30,
+      "words": 68,
+      "lines": 12,
+      "text": "Embedded Systems / CLASS VOTE / Class Vote: Pick the PWM Setting / Dim an LED smoothly / ≈ 1 kHz, duty 0 to 100 % / Hold a servo at 90° / 50 Hz, pulse 1.5 ms (7"
+    },
+    {
+      "slide": 31,
+      "words": 65,
+      "lines": 20,
+      "text": "Embedded Systems / APPLICATIONS / Sense → Decide → Act with PWM / Light sensor / ADC / Map to duty / PWM / Backlight / AUTO-BRIGHTNESS / Temp sensor / ADC → °C "
+    },
+    {
+      "slide": 32,
+      "words": 76,
+      "lines": 16,
+      "text": "Embedded Systems / REAL-WORLD ISSUES / Things That Can Go Wrong (Easy Fixes) / 1 / Wrong pin / alternate function  check the datasheet table / 2 / PWM never sta"
+    },
+    {
+      "slide": 33,
+      "words": 83,
+      "lines": 14,
+      "text": "Embedded Systems / WRAP-UP / Recap: The Big Ideas / PWM / Flick ON/OFF fast. Duty = % ON. / Counter / Counts clock ticks 0 → ARR, then restarts. / 3 numbers / P"
+    },
+    {
+      "slide": 34,
+      "words": 3,
+      "lines": 2,
+      "text": "Class Room / Quiz"
+    },
+    {
+      "slide": 35,
+      "words": 18,
+      "lines": 1,
+      "text": "Next session: hands-on PWM lab on the NUCLEO-F303RE: dim an LED, spin a motor and move a servo."
+    }
+  ]
+}

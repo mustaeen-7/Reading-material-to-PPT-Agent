@@ -1,0 +1,12 @@
+{
+ "12": [
+  {
+   "path": "nodes.0.label",
+   "set": "`OccupancyGrid`"
+  },
+  {
+   "path": "nodes.0.sublabel",
+   "set": "`nav_msgs/msg`"
+  }
+ ]
+}

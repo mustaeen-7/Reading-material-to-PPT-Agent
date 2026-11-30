@@ -1,0 +1,5 @@
+{
+ "11": "The slide is too dense (83 words; limit 60). Keep the five route legs but write each as one short line (max 12 words) with the key world coordinate only; move the detail (distances from walls, pillar names) to speaker notes.",
+ "15": "The slide is too dense (87 words; limit 60). Keep the readiness checklist to at most 5 short steps (max 10 words each): prerequisites in one line, then the sourcing lines as one step referencing the setup block. Move the rest (log feature, debugging notes) to speaker notes.",
+ "20": "Each step card must be short: label max 2 words (no long words like 'spins?' at the end; e.g. 'Map spins'), detail max 10 words, so text stays at 10 pt or larger. Move extra checks to speaker notes."
+}

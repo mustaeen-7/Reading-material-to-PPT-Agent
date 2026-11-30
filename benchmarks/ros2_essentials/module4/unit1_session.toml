@@ -1,0 +1,72 @@
+# Session specification for the Module 4 Unit 1 pilot presentation.
+title = "Understanding SLAM"
+course = "ROS2 Essentials"
+module = "Module 4 - SLAM"
+unit = "Unit 1 - Understanding SLAM"
+target_minutes = 60
+audience_note = "Learners have basic programming knowledge but are new to SLAM."
+environment = "Ubuntu 22.04, ROS2 Humble, Gazebo Classic 11, the scout differential-drive robot (amr_sim package from Module 3)."
+
+scope_exclusions = [
+  "SLAM Toolbox usage or configuration",
+  "saving or loading maps (map_saver, map_server)",
+  "AMCL or any localisation method in practice",
+  "Nav2 or autonomous navigation",
+  "content from other Module 4 units",
+  "probability theory or SLAM algorithm derivations",
+]
+
+teaching_rules = [
+  "Teach concepts progressively (familiar situation -> observation -> concepts -> ROS2 connection -> practical -> recap); do not map headings to slides.",
+  "Preserve the reading's terminology, examples, topic names (/scan, /odom, /tf, /tf_static, /map, /ground_truth, /clock) and frame names (map, odom, base_link, lidar_link).",
+  "Use the reading's worked examples (beam at 30 deg / 2.0 m from pose (1.0, 1.0); drift 10 m at 1 deg) for live worked examples; move the remaining Part B exercises, troubleshooting table and the extra commands to optional practice or instructor notes.",
+  "The live practical is 10 minutes: choose only the most useful commands from Part A. For each command say what learners should observe and what it teaches.",
+  "Clearly separate three things in the practical: commands learners execute; expected observations as documented in the reading (an expectation, not verified); illustrative output (marked illustrative, never presented as a real result).",
+  "Never claim the simulation, commands or outputs were run or tested.",
+  "Prefer native editable diagrams for occupancy grids, beams, frames, topic graphs and workflows; use generated illustrations only for robotics scenes that genuinely help (no circuit or wiring images).",
+  "Diagram labels at least 11 pt; no overcrowded slides.",
+  "Every slide has a realistic duration including learner interaction; durations of all slides must add up to exactly target_minutes.",
+]
+
+[practical]
+prerequisites = [
+  "Ubuntu 22.04 LTS with ROS2 Humble (Desktop)",
+  "Gazebo Classic 11 installed",
+  "The Module 3 workspace with the amr_sim package built (colcon build completed)",
+  "Every terminal sourced: /opt/ros/humble/setup.bash, /usr/share/gazebo/setup.sh, <workspace>/install/setup.bash",
+  "The scout robot launches with: ros2 launch amr_sim bringup.launch.py (SLAM Toolbox is NOT needed)",
+]
+before_class = [
+  "Instructor runs the launch and the inspection commands once on the classroom machine and compares with the documented expectations",
+  "Confirm topic and frame names on the classroom system; the reading's author did not run the simulation",
+]
+fallback = [
+  "If learner machines are not ready: instructor runs the commands on the projector while learners predict and record the scan topic, rate, frame and the missing map frame",
+  "If no simulation is available at all: read the documented expectations table together and ask learners to predict each value before revealing it (clearly labelled as documented expectations, not results)",
+]
+
+# Suggested allocation (may be adjusted slightly; the total must stay at target_minutes)
+[[segments]]
+name = "Introduction: a robot in an unknown building"
+minutes = 5
+[[segments]]
+name = "Mapping, localisation and SLAM"
+minutes = 7
+[[segments]]
+name = "Pose, observations and map"
+minutes = 8
+[[segments]]
+name = "Occupancy grids and LiDAR beam mapping"
+minutes = 10
+[[segments]]
+name = "Odometry, coordinate frames and ROS2 topics"
+minutes = 8
+[[segments]]
+name = "Drift, uncertainty, mapping errors and loop closure"
+minutes = 7
+[[segments]]
+name = "Guided ROS2 sensor-pipeline inspection"
+minutes = 10
+[[segments]]
+name = "Recap and knowledge check"
+minutes = 5

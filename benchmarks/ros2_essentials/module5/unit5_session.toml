@@ -1,0 +1,89 @@
+# Session specification: ROS2 Essentials, Module 5, Unit 5 - Sending Navigation Goals (reading: Unit_5_Sending_Navigation_Goals.md).
+title = "Sending Navigation Goals"
+course = "ROS2 Essentials"
+module = "Module 5 - Autonomous Navigation"
+unit = "Unit 5 - Sending Navigation Goals"
+target_minutes = 90
+audience_note = "Learners completed Modules 1-4 (ROS2 basics, robot model, Gazebo simulation, SLAM, saved map, AMCL localisation); basic programming knowledge."
+environment = "Ubuntu 22.04, ROS2 Humble with Nav2, Gazebo Classic 11, the scout differential-drive robot (amr_sim package from Module 3), the saved lab map from Module 4."
+
+scope_exclusions = [
+  "building or editing maps with SLAM Toolbox (Module 4)",
+  "robot modelling, URDF/XACRO and Gazebo world construction (Modules 2-3)",
+  "planner or controller tuning and comparison of algorithms (the readings only read the configuration)",
+  "writing or editing behaviour-tree XML",
+  "NavigateThroughPoses and multi-robot navigation",
+  "the course project and anything after Module 5",
+  "content from other Module 5 units",
+]
+
+teaching_rules = [
+  "Build constructively on the previous unit (open by reactivating what students already know, then the new question); do not map headings to slides.",
+  "Preserve the reading's terminology, topic names, frame names, action names, package names, commands and parameter names exactly.",
+  "Clearly separate three things in every practical: commands learners execute (verbatim from the reading); expected observations as documented in the reading (an expectation to verify locally, never a result); illustrative output (marked illustrative).",
+  "Never claim that a command, launch file, simulation, navigation run or code example was run or tested. The reading's author did not run ROS2, Nav2 or Gazebo; keep that status visible in the notes.",
+  "Nav2 interface definitions (NavigateToPose, ComputePathToPose, FollowPath, FollowWaypoints) and the shipped default parameter values quoted in the reading were confirmed by static inspection of an installed ROS2 Humble Nav2 1.1.20 (no robot run). They may be stated as Humble defaults; behaviour, outputs and timings remain documented expectations.",
+  "Long code listings (launch files, Python nodes, YAML) are not taught line by line: show the few lines that carry the idea, say what the file does, and move the full listing to instructor notes or optional practice.",
+  "The package code sections (labelled 'Code:' in the reading) build on the optional Module 4 package files (goal_math.py, nav.rviz, make_nav2_params.py, installed map); present them as optional and say so.",
+  "Do not invent implementation details absent from the reading; if something is missing, flag it as a gap in the supplementary field instead of filling it in.",
+  "Prefer native editable diagrams for architecture, data flow, frames, costmap cost bands, path/control loops and workflows; use generated illustrations only for contextual scenes (no technical labels in images).",
+  "Diagram labels at least 11 pt; no overcrowded slides; every slide teaches its point without the speaker notes.",
+  "Every slide has a realistic duration including learner interaction; durations of all slides must add up to exactly target_minutes.",
+  "Nav2 must be the only publisher of /cmd_vel: the simulation is started with bringup.launch.py, never whole_system.launch.py; keep this rule visible wherever the robot is driven.",
+  "Goals are always in the map frame; show the world-to-map conversion (map = world + (3.0, -0.5)) as a computed relation for the default spawn.",
+  "Only the goal_math.py helper output was produced by the reading's author by running it; everything else is a documented expectation.",
+]
+
+[practical]
+prerequisites = [
+  "Ubuntu 22.04 LTS with ROS2 Humble (Desktop)",
+  "Nav2 installed: ros-humble-navigation2 and ros-humble-nav2-bringup",
+  "Gazebo Classic 11 and the Module 3 workspace with the amr_sim package built (colcon build completed)",
+  "Every terminal sourced: /opt/ros/humble/setup.bash, /usr/share/gazebo/setup.sh, <workspace>/install/setup.bash",
+  "Module 4 saved map ~/maps/lab/lab_v1.yaml and lab_v1.pgm",
+  "SLAM Toolbox, any separate map server or AMCL and the temporary map->odom test transform stopped",
+  "Nav2 running and ready, robot localised at the map origin, no other node publishing /cmd_vel",
+]
+before_class = [
+  "Instructor runs the practical once on the classroom machine and compares with the documented expectations",
+  "Confirm package, topic, frame, action and launch-file names on the classroom system; the reading's author did not run them",
+  "Start the simulation (and, from Unit 2 on, Nav2) before the session so the hands-on time is spent on the new steps",
+]
+fallback = [
+  "If learner machines are not ready: the instructor runs the commands on the projector while learners predict and record each observation",
+  "If no simulation is available: walk through the documented expectations, asking learners to predict each before revealing it; label them documented expectations, not results",
+]
+
+[[segments]]
+name = "What a navigation goal contains: frame, position, orientation, tolerances"
+minutes = 12
+[[segments]]
+name = "Places in the lab and goals to avoid"
+minutes = 6
+[[segments]]
+name = "Verify the robot is localised before sending a goal"
+minutes = 6
+[[segments]]
+name = "Send a goal through RViz2"
+minutes = 5
+[[segments]]
+name = "Send a goal from the command line; feedback and result"
+minutes = 10
+[[segments]]
+name = "Success, failure, cancellation and timeout"
+minutes = 8
+[[segments]]
+name = "Valid goals and why they matter"
+minutes = 5
+[[segments]]
+name = "Several goals in sequence"
+minutes = 8
+[[segments]]
+name = "Guided practical Part A: check, then go"
+minutes = 18
+[[segments]]
+name = "Guided practical Part B: invalid and difficult goals"
+minutes = 8
+[[segments]]
+name = "Troubleshooting and recap"
+minutes = 4

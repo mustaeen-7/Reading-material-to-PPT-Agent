@@ -1,0 +1,7 @@
+{
+ "19": [
+  {"path": "steps.0.detail", "set": "`save_map.sh` checks both files are nonempty."},
+  {"path": "steps.1.detail", "set": "`map_check.py` summarises the files without a live map."},
+  {"path": "steps.2.detail", "set": "`install_map.sh` copies the checked pair into the package."}
+ ]
+}

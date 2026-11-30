@@ -1,0 +1,17 @@
+{
+ "2": [
+  {
+   "path": "scenario",
+   "replace": [
+    "has finished exploring the lab",
+    "has explored the lab"
+   ]
+  }
+ ],
+ "21": [
+  {
+   "path": "steps.3.text",
+   "set": "Record whether `/map` has a publisher. None? Relaunch SLAM Toolbox and re-drive the Unit 3 route first."
+  }
+ ]
+}

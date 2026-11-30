@@ -1,0 +1,5 @@
+{
+ "6": "Terminal slide: keep the two commands (mkdir and map_saver_cli). Illustrative output: exactly ONE line, the reading's 'Map saved successfully' line, verbatim. Expected observations: at most 2 short items. Nothing else on the slide.",
+ "21": "Too dense (84 words; limit 60). At most 5 steps of max 10 words each. Do not print the sourcing paths; say 'every terminal sourced as in the prerequisites'. Put details in speaker notes.",
+ "22": "At most 5 steps of max 12 words each, with at most one short command per step written exactly as in the reading; put the remaining commands in the speaker notes so the visible text stays at a readable size."
+}

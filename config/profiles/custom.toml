@@ -1,0 +1,16 @@
+id = "custom"
+name = "Custom Course"
+theme = "nxtwave"
+course_label = "Course"
+style_guide = "reference_materials/analysis/applied_iot_style_guide.md"
+
+audience = """Learners with basic programming knowledge who are beginners in this subject."""
+environment = """Use only the tools and environment named in the reading material."""
+code_languages = ["python", "bash", "cpp", "javascript"]
+technical_rules = [
+  "Use exactly the names, values and commands given in the reading material.",
+  "Never claim code or commands were executed; mark practicals for learner verification.",
+]
+image_style = """Clean, friendly 3D-cartoon educational illustration on a pure-white background with
+soft lighting and soft saturated colours. No text, letters, numbers, labels or logos."""
+section_label_from = "section"

@@ -1,0 +1,14 @@
+{
+ "13": [
+  {
+   "path": "checks.2.observation",
+   "set": "Tree check: demo or optional; no `odom`? Add `--ros-args -p use_sim_time:=true`"
+  }
+ ],
+ "16": [
+  {
+   "path": "insight.text",
+   "set": "Copy first: `mkdir -p ~/slam_config`, then copy the installed `mapper_params_online_async.yaml` to `~/slam_config/slam_params.yaml` (exact `cp` command in the notes). Edit only the copy."
+  }
+ ]
+}

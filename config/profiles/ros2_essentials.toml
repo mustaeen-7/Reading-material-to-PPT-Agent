@@ -1,0 +1,63 @@
+id = "ros2_essentials"
+name = "ROS2 Essentials"
+theme = "nxtwave"
+course_label = "ROS 2 Essentials"
+syllabus = "reference_materials/ros2_essentials/course/course_context.md"   # course sequence + outcomes
+style_guide = "reference_materials/analysis/applied_iot_style_guide.md"   # until a ROS2 reference deck is supplied
+
+audience = """Engineering undergraduates with basic Python knowledge who are new to robotics
+middleware and Linux. They may not know terms such as node, topic, package, workspace or sourcing."""
+
+environment = """ROS 2 Humble Hawksbill on Ubuntu 22.04, Python client library rclpy, colcon build
+tool, workspace at ~/ros2_ws unless the material says otherwise."""
+
+code_languages = ["python", "bash", "xml"]
+
+# Example "launch the robot" command for hands-on slides, labelled "Example" on the slide. Owner's example, kept in
+# one place. Used ONLY when the reading gives no launch command; a name from the reading always wins.
+example_launch = "ros2 launch amr_bot amr_warehouse.launch.py"
+
+technical_rules = [
+  "Default to ROS 2 Humble on Ubuntu 22.04 conventions (source /opt/ros/humble/setup.bash, colcon build).",
+  "After colcon build, the workspace overlay must be sourced (source install/setup.bash) before ros2 run.",
+  "Use exactly the package, executable and file names used by the reading material.",
+  "Shell commands are shown in terminal panels; never invent flags or packages.",
+  "Never claim a command or node was executed; mark practicals for learner verification.",
+  "Never invent a robot, package, launch file, world or map name. Use names from the reading or this profile; otherwise write a placeholder in angle brackets such as <robot_package>, <robot_launch_file>, <world_file>.",
+  "Use American English spelling (localization, color, visualize) in all slide and notes text.",
+]
+
+image_style = """Course context: robotics software with ROS 2 on Ubuntu; small research rovers and robot arms in a university lab setting."""
+
+section_label_from = "section"
+
+
+[image_subjects]
+notes = """Typical subjects: the course robot `scout`, a compact DIFFERENTIAL-DRIVE research robot: exactly TWO
+drive wheels on one axle at the left and right sides plus ONE small caster wheel (never four wheels, never a rover
+or car chassis), stacked round/rectangular plates, a 2D LiDAR puck mounted on top (laser rays leave horizontally
+from the LiDAR's optical window band at its own height, never from the top cap) and a front-facing camera; robot arm on a desk; laptop running Ubuntu with abstract terminal windows (no
+readable text); network of nodes visualised as glowing connected spheres."""
+
+
+# Dependency tokens for hands-on steps (improvement spec 14.6). `needs` and `provides` on a slide may use ONLY these.
+# Environment tokens are true at the start of every hands-on. Runtime tokens are false at the start ("IDE open, nothing
+# running") and become true only when an earlier step of the same hands-on provides them. PROPOSED: the owner reviews.
+[hands_on_tokens.environment]
+ide_open = "The online IDE is open"
+ubuntu_22_04 = "Ubuntu 22.04 is the system"
+ros2_humble_installed = "ROS 2 Humble is installed"
+gazebo_classic_installed = "Gazebo Classic is installed"
+workspace_built = "The course workspace is already built"
+slam_toolbox_installed = "SLAM Toolbox is installed"
+rviz_installed = "RViz is installed"
+
+[hands_on_tokens.runtime]
+terminal_1_open = "Terminal 1 is open"
+terminal_2_open = "Terminal 2 is open"
+terminal_3_open = "Terminal 3 is open"
+robot_running = "The robot simulation is running (left running in a terminal)"
+rviz_open = "RViz is open"
+teleop_running = "A teleop (keyboard driving) node is running"
+slam_running = "SLAM Toolbox is running"
+map_saved = "A map has been saved to a file"

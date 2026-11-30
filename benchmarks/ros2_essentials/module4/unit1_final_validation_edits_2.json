@@ -1,0 +1,22 @@
+{
+ "22": [
+  {
+   "path": "steps.4.text",
+   "set": "No `odom` in the PDF? Re-run `view_frames` with:\n`--ros-args -p use_sim_time:=true`"
+  }
+ ],
+ "23": [
+  {
+   "path": "expected_output",
+   "set": [
+    "Scan topic: /scan",
+    "Scan rate: about 10 Hz",
+    "Scan frame: lidar_link",
+    "Range limits: 0.12-8.0 m",
+    "Odometry topic: /odom",
+    "Frame tree: odom → base_link → lidar_link",
+    "map, map → odom: absent here"
+   ]
+  }
+ ]
+}

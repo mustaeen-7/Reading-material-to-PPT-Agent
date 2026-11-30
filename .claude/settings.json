@@ -1,0 +1,32 @@
+{
+  "env": {
+    "PPT_AGENT_ACTOR": "orchestrator"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\" \"$CLAUDE_PROJECT_DIR/tools/claude_guard.py\" pre",
+            "timeout": 20,
+            "statusMessage": "Presentation-agent guard"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/.venv/Scripts/python.exe\" \"$CLAUDE_PROJECT_DIR/tools/claude_guard.py\" post",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

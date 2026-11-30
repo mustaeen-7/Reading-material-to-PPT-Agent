@@ -1,0 +1,39 @@
+{
+ "6": [
+  {
+   "path": "key_facts.1",
+   "set": "A map combines scans from different poses."
+  }
+ ],
+ "22": [
+  {
+   "path": "steps",
+   "append": [
+    {
+     "text": "No `odom` in the PDF? Re-run with `--ros-args -p use_sim_time:=true`."
+    }
+   ]
+  }
+ ],
+ "23": [
+  {
+   "path": "expected_output",
+   "set": [
+    "Scan topic: /scan",
+    "Scan rate and frame: about 10 Hz, lidar_link",
+    "Range limits: 0.12-8.0 m",
+    "Odometry topic: /odom",
+    "Frame tree: odom → base_link → lidar_link",
+    "map and map → odom: absent in this launch"
+   ]
+  },
+  {
+   "path": "output_label",
+   "set": "Documented expectations"
+  },
+  {
+   "path": "insight.text",
+   "set": "Write your observation beside each line and label it ‘observed on this machine’, ‘observed on projector’ or ‘not checked’."
+  }
+ ]
+}

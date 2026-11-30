@@ -1,0 +1,181 @@
+{
+  "name": "NxtWave Course Theme",
+  "description": "Derived from the Applied IoT reference decks (Montserrat, #006DAF titles, sky-blue accents, tinted panels, insight callouts).",
+  "slide": {
+    "width": 10,
+    "height": 5.625
+  },
+  "fonts": {
+    "heading": "Montserrat",
+    "body": "Montserrat",
+    "code": "Consolas"
+  },
+  "sizes": {
+    "title": 25,
+    "title_min": 19,
+    "label": 12,
+    "section_title": 30,
+    "body": 15,
+    "body_min": 10,
+    "small": 12,
+    "caption": 10,
+    "code": 13,
+    "code_min": 8.5,
+    "callout": 13.5,
+    "slide_number": 9
+  },
+  "colors": {
+    "primary": "006DAF",
+    "primary_dark": "0B4F82",
+    "sky": "3EB5E4",
+    "accent": "1A73E8",
+    "highlight": "F4B400",
+    "text": "1E293B",
+    "muted": "434343",
+    "subtle": "64748B",
+    "faint": "94A3B8",
+    "line": "D5DEE8",
+    "background": "FFFFFF",
+    "panel": "F4F8FD",
+    "panel_border": "DCE8F5",
+    "callout_bg": "EEF5FD",
+    "callout_border": "D3E4F7",
+    "callout_icon": "2F7FE0",
+    "code_bg": "F7F9FC",
+    "code_border": "DFE6EE",
+    "code_text": "1E293B",
+    "code_lineno": "64748B",
+    "code_keyword": "1F4FD8",
+    "code_type": "7C3AED",
+    "code_function": "D9480F",
+    "code_constant": "0B7A75",
+    "code_number": "1F4FD8",
+    "code_string": "16803C",
+    "code_comment": "8A99AD",
+    "code_preproc": "B4237A",
+    "term_bg": "0F172A",
+    "term_bar": "1E293B",
+    "term_text": "E2E8F0",
+    "term_prompt": "4ADE80",
+    "term_comment": "7C8BA1",
+    "table_header": "006DAF",
+    "table_header_text": "FFFFFF",
+    "table_row_alt": "F4F8FD",
+    "table_border": "D5DEE8"
+  },
+  "tones": {
+    "blue": {
+      "fg": "1A73E8",
+      "bg": "EAF3FE",
+      "border": "CFE2FB",
+      "text": "0B57D0"
+    },
+    "green": {
+      "fg": "15803D",
+      "bg": "EAF7EE",
+      "border": "C9EAD3",
+      "text": "15803D"
+    },
+    "red": {
+      "fg": "DC2626",
+      "bg": "FDEEEE",
+      "border": "F8D3D5",
+      "text": "C62828"
+    },
+    "amber": {
+      "fg": "C96A00",
+      "bg": "FFF6E3",
+      "border": "FBE2AE",
+      "text": "B45309"
+    },
+    "purple": {
+      "fg": "7C3AED",
+      "bg": "F3EEFE",
+      "border": "E0D4FB",
+      "text": "6D28D9"
+    },
+    "teal": {
+      "fg": "0F766E",
+      "bg": "E6F6F4",
+      "border": "C2E8E3",
+      "text": "0F766E"
+    },
+    "grey": {
+      "fg": "64748B",
+      "bg": "F1F5F9",
+      "border": "E2E8F0",
+      "text": "334155"
+    }
+  },
+  "tone_cycle": [
+    "blue",
+    "amber",
+    "green",
+    "red",
+    "purple",
+    "teal"
+  ],
+  "geometry": {
+    "margin_x": 0.5,
+    "content_top": 1.38,
+    "content_bottom": 4.95,
+    "callout_h": 0.62,
+    "gap": 0.18,
+    "radius": 0.1,
+    "accent_bar": {
+      "x": 0,
+      "y": 0.363,
+      "w": 0.19,
+      "h": 0.883
+    },
+    "label": {
+      "x": 0.29,
+      "y": 0.38,
+      "w": 7.8,
+      "h": 0.28
+    },
+    "title": {
+      "x": 0.27,
+      "y": 0.64,
+      "w": 9.0,
+      "h": 0.6
+    },
+    "logo": {
+      "x": 9.06,
+      "y": 5.08,
+      "w": 0.74,
+      "h": 0.356
+    },
+    "bottom_strip": {
+      "x": 0,
+      "y": 5.483,
+      "w": 10,
+      "h": 0.142
+    },
+    "slide_number": {
+      "x": 0.3,
+      "y": 5.13,
+      "w": 0.8,
+      "h": 0.25
+    }
+  },
+  "footer": {
+    "slide_numbers": true
+  },
+  "assets": {
+    "accent_bar": "assets/accent_bar.png",
+    "logo": "assets/logo.png",
+    "bottom_strip": "assets/bottom_strip.png",
+    "bookend_bg": "assets/bookend_bg.png",
+    "title_bg": "assets/title_bg.png",
+    "section_bg": "assets/section_bg.png",
+    "quiz_art": "assets/quiz_art.png",
+    "icons_dir": "assets/icons"
+  },
+  "bookends": {
+    "welcome": "WELCOME",
+    "closing": [
+      "THANK YOU"
+    ]
+  }
+}
